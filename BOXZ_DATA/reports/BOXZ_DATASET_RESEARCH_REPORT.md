@@ -2,7 +2,7 @@
 
 **Research date:** 2026-12-15 (UTC)  
 **Scope:** Publicly documented text, code, instruction, agent, debugging and evaluation datasets.  
-**Collection status:** One small, permissively licensed evaluation dataset downloaded and verified. No bulk or multi-GB dataset was downloaded.
+**Collection status:** Two small datasets were collected and verified: a filtered MIT-licensed Python code corpus for a limited training experiment, plus a separate MIT-licensed HumanEval evaluation set. No bulk or multi-GB dataset was downloaded.
 
 > **Rights note:** This is a technical screening, not legal advice. A dataset's repository license may cover its code but not the underlying examples. Before commercial training or redistribution, verify dataset-specific terms, source-content licenses, attribution/share-alike duties, opt-out/removal rules, and the laws relevant to BOXZ's intended use.
 
@@ -22,7 +22,8 @@ For code agents, keep **SWE-bench and HumanEval/MBPP in evaluation only**. Their
 | 2 | OASST1 | Human-written multi-turn conversation, ranked alternatives and moderation labels | Recommended conversation SFT/preference candidate; inspect/filter language and safety labels |
 | 3 | Dolly-15k | Human-written, explicit instruction-following categories | Best small, manageable SFT seed here; preserve CC BY-SA attribution/share-alike obligations |
 | 4 | CodeSearchNet | Natural-language descriptions paired with functions; six languages and repository splits | Useful retrieval/code-text pretraining after per-file license filtering; not an agent dataset |
-| 5 | BOXZ-owned repository tasks | Real project edits, tests and tool workflows under known permissions | Build this as the primary coding-agent trajectory source; maintain provenance and redaction |
+| 5 | TheAlgorithms/Python filtered source corpus | Small permissively licensed Python-only source corpus | Collected for a toy next-character code experiment; not SFT |
+| 6 | BOXZ-owned repository tasks | Real project edits, tests and tool workflows under known permissions | Build this as the primary coding-agent trajectory source; maintain provenance and redaction |
 | — | HumanEval, MBPP, SWE-bench, AgentBench | Objective coding/agent evaluation | Evaluation only; prevent train/eval contamination |
 
 ## Research method and selection policy
@@ -79,6 +80,15 @@ The machine-readable, field-by-field inventory is [`metadata/dataset_catalog.jso
 - **Use:** Docstring-to-function learning, code retrieval and retrieval-augmented reference indices; source code pretraining only after filtering and deduplication.
 - **Limits:** Old, may contain repeated/stale patterns, six-language scope, and does not encode project-level issue-to-patch/tool workflows.
 - **Collection:** Not downloaded due multi-GB size and the need for per-example license auditing.
+
+#### Additional collected code corpus: TheAlgorithms/Python
+
+- **Official source:** [TheAlgorithms/Python GitHub repository](https://github.com/TheAlgorithms/Python). Its repository page declares MIT. The archived revision is `9059f70e80e3be3c987b9e7c20d63f5053b0d440`; the source ZIP is 9,100,504 bytes and is preserved with `LICENSE.md`. [1](https://github.com/TheAlgorithms/Python)
+- **Selection:** 1,566 non-test `.py` source files from 1,608 Python files, 4,504,774 original source bytes. Test paths and filenames containing “test” were excluded; each retained path and SHA-256 is recorded in `BOXZ_DATA/programming/python/training/thealgorithms-python/python-code-corpus.manifest.json`.
+- **Derived format:** UTF-8 text corpus (4,596,411 bytes) with file-boundary comments for the existing character-RNN trainer. The unchanged source ZIP remains beside it; the derived concatenation is documented as a training representation, not an exact copy.
+- **License/commercial use:** MIT, with upstream notice preserved. Retain the notice with any redistribution.
+- **Use/quality:** Code-only next-character training experiment. It contains algorithm implementations, not user instructions, assistant responses, project issues or agent tool traces. Source quality is mixed across a community contribution repo; no code was executed or unit-tested during collection.
+- **Decision:** Downloaded as a small, license-clear Python corpus to test the existing NumPy toy model. This is not enough data or model capacity for reliable 100-line scripts.
 
 #### 6. The Stack v2 — reject bulk download for this workspace
 
@@ -159,7 +169,7 @@ The machine-readable, field-by-field inventory is [`metadata/dataset_catalog.jso
 
 ## Downloaded collection and QC results
 
-Only **OpenAI HumanEval** was downloaded. It is stored under `BOXZ_DATA/evaluation/humaneval/` with its upstream license and README. It is segregated from every training folder to prevent leakage. No Hugging Face, S3, Google Drive, multi-terabyte, or gated data was copied. No downloaded code or benchmark tests were executed.
+Two datasets were collected. **TheAlgorithms/Python** is stored under `BOXZ_DATA/programming/python/training/thealgorithms-python/` with its upstream MIT license, original source ZIP, filtered text corpus and per-file provenance manifest; this code-only corpus was used for the toy training run below. **OpenAI HumanEval** is stored under `BOXZ_DATA/evaluation/humaneval/` with its upstream license and README and remains strictly evaluation-only. No Hugging Face, S3, Google Drive, multi-terabyte, or gated data was copied. No downloaded code or benchmark tests were executed.
 
 Run the inspector:
 
@@ -169,15 +179,18 @@ python BOXZ_DATA/metadata/inspect_datasets.py
 
 Latest output is [`inspection_report.json`](inspection_report.json):
 
-- Files inspected: 1 dataset payload
-- Records: 164
-- Malformed / empty: 0 / 0
-- Exact duplicate records: 0
-- Required HumanEval fields present: all records
-- Evaluation/train exact matches: 0 (no training corpus is present yet)
-- Heuristic dynamic-execution indicators: 1 (`eval(` in HumanEval/160 reference solution); inspect manually and never execute benchmark code on the host
+- Payload files inspected: 2 (HumanEval gzip JSONL and the filtered Python code text corpus)
+- Records: 165 (164 HumanEval task rows plus one concatenated text-corpus document representing 1,566 source files)
+- Malformed / empty: 0 / 0; exact duplicate records: 0
+- Required HumanEval fields present: all 164 records
+- Cross-split exact record matches: 0; code corpus is marked training and HumanEval evaluation
+- Heuristic lexical indicators: HumanEval has one `eval(` match; the code corpus has 9 process/shell, 4 dynamic-execution, 16 network/download and 25 encoding-related matches. These are broad lexical flags and need manual review; **no downloaded source or generated code was executed**.
 
-The inspector uses Python's standard library, handles JSON/JSONL (including gzip), CSV and TSV, reports language/field distributions, exact duplicates and split overlaps, and performs only lexical risk checks. It never evaluates a dataset record. Parquet is reported but skipped unless a reader is installed. Heuristic risk matches can be false positives and do not constitute malware analysis.
+The inspector uses Python's standard library, handles JSON/JSONL (including gzip), CSV, TSV and UTF-8 text, reports language/field distributions, exact duplicates and cross-split record overlap, and performs only lexical risk checks. It never evaluates a dataset record. Parquet is reported but skipped unless a reader is installed. Heuristic risk matches can be false positives and do not constitute malware analysis.
+
+## NumPy code-training experiment and actual result
+
+A 5,000-step run was performed using only the filtered TheAlgorithms/Python corpus, with a 128-unit vanilla character RNN (68,683 trainable parameters, 203-character vocabulary, 96-character context). A fixed evaluation over 200 random windows measured **1.94 mean training loss** and **2.02 mean held-out loss**. The generated sample is 142 lines, but static `ast.parse` reported a syntax error at line 2 (`unexpected indent`). It is saved as `build-nanogpt-master/runs/python-code-sample.txt` so it cannot be mistaken for executable `.py` output. The separate checkpoint is `build-nanogpt-master/runs/numpy-python-code-rnn.npz`. The output was not executed. This run does **not** meet the requested “valid 100-line Python script” goal; it empirically confirms that more training on this tiny character model is not a substitute for an instruction-tuned code model.
 
 ## Directory layout created
 
@@ -188,6 +201,7 @@ BOXZ_DATA/
 ├── instruction_following/
 ├── programming/
 │   ├── python/
+│   │   └── training/thealgorithms-python/  # MIT source archive, filtered corpus, manifest
 │   ├── javascript/
 │   ├── html_css/
 │   ├── cpp/
@@ -205,7 +219,7 @@ BOXZ_DATA/
 
 ## Storage estimate and collection decisions
 
-- **Collected now:** 44,877-byte compressed HumanEval payload, plus small license/readme/metadata files (about 50 KB total). Decompressed JSON records are about 214 KB.
+- **Collected now:** TheAlgorithms/Python original ZIP (9,100,504 bytes), filtered corpus (4,596,411 bytes), per-file manifest and license; plus HumanEval's 44,877-byte compressed evaluation payload and small license/readme/metadata files. Total checked-in collection is about 14 MB, excluding report/code overhead. Decompressed HumanEval JSON records are about 214 KB.
 - **Small candidate:** Dolly reports 13.1 MB, but requires preserving CC BY-SA attribution/share-alike requirements.
 - **Medium candidate:** OASST1's row count is verified, but this pass did not establish a reliable total file size from its official card. Measure an exact pinned file before downloading.
 - **Large candidate:** CodeSearchNet's documented per-language downloads total about 3.5 GB compressed; allow additional working space for archives, filtered outputs, indexes and deduplication. Start with a single language and a strict source-license allowlist.

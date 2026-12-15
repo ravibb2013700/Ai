@@ -7,7 +7,11 @@
       "official_source_url": "https://huggingface.co/datasets/OpenAssistant/oasst1",
       "download_url_or_repo": "Hugging Face dataset repository; LAION-AI/Open-Assistant project",
       "description": "Crowdsourced, human-written message trees with roles, reply links, quality ratings, labels, and language metadata.",
-      "category": ["conversations", "language_understanding", "instruction_following"],
+      "category": [
+        "conversations",
+        "language_understanding",
+        "instruction_following"
+      ],
       "approx_examples": "161,443 messages / 66,497 trees in full corpus; ready export: 88,838 messages (84,437 train, 4,401 validation) per card",
       "download_size": "Not established from the official card inspected",
       "languages": "35 in the full paper release; English, Spanish, Russian and other languages represented",
@@ -15,8 +19,16 @@
       "license": "Apache-2.0 per dataset card",
       "commercial_use": "Generally permitted under Apache-2.0, subject to notice and terms; verify upstream data version",
       "recommended_use": "SFT and preference/ranking experiments; keep its official validation split separate",
-      "advantages": ["Human-authored and reviewed", "Real multi-turn trees and ranked responses", "Language and moderation metadata"],
-      "limitations": ["Relatively small for broad capability coverage", "Crowd-sourced quality and language imbalance", "Contains synthetic-labeled subset and sensitive-content labels that require filtering"],
+      "advantages": [
+        "Human-authored and reviewed",
+        "Real multi-turn trees and ranked responses",
+        "Language and moderation metadata"
+      ],
+      "limitations": [
+        "Relatively small for broad capability coverage",
+        "Crowd-sourced quality and language imbalance",
+        "Contains synthetic-labeled subset and sensitive-content labels that require filtering"
+      ],
       "decision": "Recommended candidate; not downloaded in this pass"
     },
     {
@@ -24,16 +36,30 @@
       "official_source_url": "https://huggingface.co/datasets/databricks/databricks-dolly-15k",
       "download_url_or_repo": "https://github.com/databrickslabs/dolly (current README directs users to Hugging Face)",
       "description": "Employee-authored instruction/response examples across brainstorming, classification, QA, generation, extraction and summarization.",
-      "category": ["instruction_following", "conversations", "language_understanding"],
+      "category": [
+        "instruction_following",
+        "conversations",
+        "language_understanding"
+      ],
       "approx_examples": "15,011 records",
       "download_size": "13.1 MB as reported by official Hub page",
-      "languages": ["English"],
+      "languages": [
+        "English"
+      ],
       "format": "JSONL; also CSV mirror",
       "license": "CC BY-SA 3.0 Unported",
       "commercial_use": "Official card says academic and commercial use are allowed under CC BY-SA 3.0; attribution and share-alike obligations apply",
       "recommended_use": "Small SFT seed/quality baseline; not a standalone general assistant corpus",
-      "advantages": ["Human-generated rather than model-generated", "Clear behavioral categories", "Manageable size and explicit commercial-use statement"],
-      "limitations": ["Mostly single-turn", "English-only and 2023-era facts", "Some Wikipedia-derived context; employee-demographic bias; CC BY-SA compliance needed"],
+      "advantages": [
+        "Human-generated rather than model-generated",
+        "Clear behavioral categories",
+        "Manageable size and explicit commercial-use statement"
+      ],
+      "limitations": [
+        "Mostly single-turn",
+        "English-only and 2023-era facts",
+        "Some Wikipedia-derived context; employee-demographic bias; CC BY-SA compliance needed"
+      ],
       "decision": "Recommended candidate after attribution/share-alike review; not downloaded because the upstream repository now points to HF-hosted data"
     },
     {
@@ -41,7 +67,11 @@
       "official_source_url": "https://github.com/allenai/natural-instructions",
       "download_url_or_repo": "Official GitHub repository; task files include instance-license metadata",
       "description": "Declarative natural-language definitions and demonstrations across diverse NLP tasks.",
-      "category": ["language_understanding", "instruction_following", "reasoning"],
+      "category": [
+        "language_understanding",
+        "instruction_following",
+        "reasoning"
+      ],
       "approx_examples": "1,616 tasks and about 5 million instances (paper); 76 task types, 55 languages",
       "download_size": "No single stable size; varies by selected task subset",
       "languages": "55 languages",
@@ -49,8 +79,16 @@
       "license": "Repository metadata/code Apache-2.0; task instances retain original source licenses",
       "commercial_use": "Only for instances whose original license and use terms permit it; audit the `Instance License` field row/task by row/task",
       "recommended_use": "Instruction tuning after task-level license allowlisting; task-held-out evaluation split for generalization",
-      "advantages": ["Large task diversity", "Human-written task definitions", "Positive and negative demonstrations; multilingual coverage"],
-      "limitations": ["Underlying sources have heterogeneous licenses", "Task templates can be repetitive", "Not conversational by default"],
+      "advantages": [
+        "Large task diversity",
+        "Human-written task definitions",
+        "Positive and negative demonstrations; multilingual coverage"
+      ],
+      "limitations": [
+        "Underlying sources have heterogeneous licenses",
+        "Task templates can be repetitive",
+        "Not conversational by default"
+      ],
       "decision": "High-value candidate with per-task license filtering; not downloaded"
     },
     {
@@ -58,7 +96,11 @@
       "official_source_url": "https://github.com/google-research/FLAN",
       "download_url_or_repo": "Official repository is primarily a recipe/templates and source-task collection",
       "description": "Instruction-tuning mixtures combining templated tasks, dialogue, reasoning and program-synthesis tasks.",
-      "category": ["language_understanding", "instruction_following", "reasoning"],
+      "category": [
+        "language_understanding",
+        "instruction_following",
+        "reasoning"
+      ],
       "approx_examples": "Mixture-dependent; no single count for all configurations",
       "download_size": "Mixture-dependent; no single size asserted",
       "languages": "Mixed; depends on included tasks",
@@ -66,8 +108,15 @@
       "license": "Recipe/code Apache-2.0; underlying source tasks retain their own licenses",
       "commercial_use": "Not blanket-cleared: audit each source task and generated/derived material",
       "recommended_use": "SFT only from a reproducibly pinned, license-allowlisted task mixture",
-      "advantages": ["Broad instruction/task coverage", "Established and documented task-templating recipe"],
-      "limitations": ["Heterogeneous sources and licenses", "Potential template artifacts and task repetition", "No single downloadable artifact/license"],
+      "advantages": [
+        "Broad instruction/task coverage",
+        "Established and documented task-templating recipe"
+      ],
+      "limitations": [
+        "Heterogeneous sources and licenses",
+        "Potential template artifacts and task repetition",
+        "No single downloadable artifact/license"
+      ],
       "decision": "Use recipe selectively; no bulk download"
     },
     {
@@ -75,24 +124,81 @@
       "official_source_url": "https://github.com/github/CodeSearchNet",
       "download_url_or_repo": "Official repo documents per-language S3 archives; HF card also exists",
       "description": "Function/docstring pairs intended for natural-language code search and representation learning.",
-      "category": ["programming", "language_understanding"],
+      "category": [
+        "programming",
+        "language_understanding"
+      ],
       "approx_examples": "About 2 million comment/code pairs",
       "download_size": "About 3.5 GB compressed for the documented per-language downloads; full extracted corpus larger",
-      "languages": ["Python", "JavaScript", "Ruby", "Go", "Java", "PHP"],
+      "languages": [
+        "Python",
+        "JavaScript",
+        "Ruby",
+        "Go",
+        "Java",
+        "PHP"
+      ],
       "format": "Per-language compressed archives; structured JSON records with repository, path, function, docs and split metadata",
       "license": "Each extracted code example follows its source repository license; source archives include license metadata. Repository/harness itself is MIT",
       "commercial_use": "Only per-file after verifying the source license and preserving attribution; do not infer MIT for snippets",
       "recommended_use": "Code search/retrieval and docstring-to-function pretraining after permissive-license filtering; repo-separated splits",
-      "advantages": ["Aligned natural-language descriptions and code", "Repo-level train/validation/test separation", "Six useful languages"],
-      "limitations": ["2019-era corpus and possible duplication/staleness", "License metadata needs enforcement", "Not multi-turn or project-edit agent behavior"],
+      "advantages": [
+        "Aligned natural-language descriptions and code",
+        "Repo-level train/validation/test separation",
+        "Six useful languages"
+      ],
+      "limitations": [
+        "2019-era corpus and possible duplication/staleness",
+        "License metadata needs enforcement",
+        "Not multi-turn or project-edit agent behavior"
+      ],
       "decision": "Strong candidate for a filtered small subset; not downloaded due multi-GB size and license audit work"
+    },
+    {
+      "name": "TheAlgorithms/Python source corpus (filtered derived subset)",
+      "official_source_url": "https://github.com/TheAlgorithms/Python",
+      "download_url_or_repo": "https://codeload.github.com/TheAlgorithms/Python/zip/refs/heads/master",
+      "description": "Community-maintained educational Python algorithms and data-structure implementations. This collection stores the original source ZIP and a deterministic derived text corpus of source files.",
+      "category": [
+        "programming",
+        "programming/python"
+      ],
+      "approx_examples": "1,566 non-test Python source files selected from 1,608 Python files in the archived repository; 4,504,774 source bytes",
+      "download_size": "9,100,504-byte compressed source archive; 4,596,411-byte filtered text corpus",
+      "languages": [
+        "Python"
+      ],
+      "format": "Original ZIP with source tree and LICENSE.md; derived UTF-8 text corpus with path-boundary comments and per-file SHA-256 manifest",
+      "license": "MIT as stated in upstream LICENSE.md; original notice preserved",
+      "commercial_use": "MIT permits commercial use subject to retaining the license/copyright notice; not legal advice",
+      "recommended_use": "Small code-only next-character pretraining experiment and code-completion-style evaluation; do not treat as instruction/SFT data",
+      "advantages": [
+        "Clear permissive license",
+        "Python-only focused corpus",
+        "Manageable size and source file provenance manifest"
+      ],
+      "limitations": [
+        "No natural-language user requests or assistant answers",
+        "Educational algorithms are not representative of full application projects",
+        "Correctness varies by file; code was not executed or unit-tested in this collection pass",
+        "Character-level RNN training is not sufficient for reliable long-form code generation"
+      ],
+      "decision": "Downloaded, license-preserved and used for a small NumPy-only code-model experiment; not a claim of coding-agent capability"
     },
     {
       "name": "The Stack v2 / The Stack v2 Train Smol IDs",
       "official_source_url": "https://huggingface.co/datasets/bigcode/the-stack-v2",
       "download_url_or_repo": "Gated Hugging Face metadata plus Software Heritage content storage; bulk access requires agreement with Software Heritage/Inria",
       "description": "Software Heritage-sourced code identifiers and provenance across programming/markup languages; content retrieval is separate.",
-      "category": ["programming", "python", "javascript", "html_css", "cpp", "java", "sql"],
+      "category": [
+        "programming",
+        "python",
+        "javascript",
+        "html_css",
+        "cpp",
+        "java",
+        "sql"
+      ],
       "approx_examples": "Over 3 billion files; 658 languages; train full IDs cover 600+ languages; train-smol IDs target 17",
       "download_size": "Full 67.5 TB; near-deduplicated 32.1 TB; source estimates around 900B train tokens",
       "languages": "658 programming and markup languages; source notes language representation is uneven",
@@ -100,8 +206,17 @@
       "license": "Mixed per-source licenses; provenance fields include detected licenses; terms require honoring original licenses and SWH training principles",
       "commercial_use": "No blanket permission; obtain required access agreement and filter per-file licenses/provenance",
       "recommended_use": "Large-scale pretraining only with provenance-preserving license filters and opt-out refresh process",
-      "advantages": ["Very broad language coverage", "Deduplicated variants and provenance/license metadata", "Maintainer removal/opt-out process"],
-      "limitations": ["Far too large for this collection", "Bulk agreement and credentials required", "Public card describes IDs rather than all code content", "License detection can be imperfect"],
+      "advantages": [
+        "Very broad language coverage",
+        "Deduplicated variants and provenance/license metadata",
+        "Maintainer removal/opt-out process"
+      ],
+      "limitations": [
+        "Far too large for this collection",
+        "Bulk agreement and credentials required",
+        "Public card describes IDs rather than all code content",
+        "License detection can be imperfect"
+      ],
       "decision": "Do not download; not a manageable subset without a formal access plan"
     },
     {
@@ -109,7 +224,11 @@
       "official_source_url": "https://huggingface.co/datasets/ise-uiuc/Magicoder-OSS-Instruct-75K",
       "download_url_or_repo": "https://github.com/ise-uiuc/magicoder (dataset links point to Hugging Face)",
       "description": "Synthetic code-generation instructions and solutions seeded by open-source code snippets.",
-      "category": ["programming", "instruction_following", "debugging"],
+      "category": [
+        "programming",
+        "instruction_following",
+        "debugging"
+      ],
       "approx_examples": "75.2K rows",
       "download_size": "Not established from official card accessed",
       "languages": "Nine language labels in the card; examples include Python and C++",
@@ -117,8 +236,16 @@
       "license": "Dataset card has no explicit license field in the page inspected; project repository MIT covers repository code, not automatically data. Seed snippets have source-license obligations; generated-output terms need review",
       "commercial_use": "Unclear until dataset owner and source-snippet rights are verified",
       "recommended_use": "Potential code SFT only after written/explicit dataset rights and source license filtering",
-      "advantages": ["Instruction-to-code structure", "Language labels and source seed fields", "75K scale is manageable for later filtering"],
-      "limitations": ["Synthetic answers can be incorrect", "Code/source provenance creates inherited rights obligations", "Dataset card did not state a license"],
+      "advantages": [
+        "Instruction-to-code structure",
+        "Language labels and source seed fields",
+        "75K scale is manageable for later filtering"
+      ],
+      "limitations": [
+        "Synthetic answers can be incorrect",
+        "Code/source provenance creates inherited rights obligations",
+        "Dataset card did not state a license"
+      ],
       "decision": "Hold; do not download/use until license is clarified"
     },
     {
@@ -126,7 +253,11 @@
       "official_source_url": "https://huggingface.co/datasets/ise-uiuc/Magicoder-Evol-Instruct-110K",
       "download_url_or_repo": "https://github.com/ise-uiuc/magicoder (dataset links point to Hugging Face)",
       "description": "Code instructions and responses derived from an Evol-Instruct collection and used in Magicoder-S training.",
-      "category": ["programming", "instruction_following", "debugging"],
+      "category": [
+        "programming",
+        "instruction_following",
+        "debugging"
+      ],
       "approx_examples": "111K rows",
       "download_size": "Not established from official card accessed",
       "languages": "Mixed; no reliable language distribution stated on page",
@@ -134,8 +265,15 @@
       "license": "Dataset card has no explicit license field in the page inspected; upstream Evol-CodeAlpaca terms and all component source terms need separate review",
       "commercial_use": "Unclear until full provenance and redistribution rights are verified",
       "recommended_use": "Potential code SFT after upstream-per-example license audit",
-      "advantages": ["Direct instruction/response examples, including debugging and edits", "Multilingual programming examples appear in preview"],
-      "limitations": ["Synthetic/model-generated responses; noisy examples visible in preview", "No explicit dataset license on accessed page", "Derived corpus inherits upstream restrictions"],
+      "advantages": [
+        "Direct instruction/response examples, including debugging and edits",
+        "Multilingual programming examples appear in preview"
+      ],
+      "limitations": [
+        "Synthetic/model-generated responses; noisy examples visible in preview",
+        "No explicit dataset license on accessed page",
+        "Derived corpus inherits upstream restrictions"
+      ],
       "decision": "Hold; do not download/use until license is clarified"
     },
     {
@@ -143,16 +281,29 @@
       "official_source_url": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2",
       "download_url_or_repo": "Hugging Face dataset; original schema has system and chat fields",
       "description": "Function-call conversations containing tool descriptions, user turns, function calls and simulated results.",
-      "category": ["tool_usage", "conversations", "instruction_following"],
+      "category": [
+        "tool_usage",
+        "conversations",
+        "instruction_following"
+      ],
       "approx_examples": "113K rows",
       "download_size": "Not established from official card accessed",
-      "languages": ["English"],
+      "languages": [
+        "English"
+      ],
       "format": "JSON; system/chat transcript fields",
       "license": "No explicit license displayed in the dataset card inspected",
       "commercial_use": "Unclear; do not use commercially until owner confirms terms and upstream/API rights",
       "recommended_use": "Tool-call format evaluation/experiments only after rights and freshness review",
-      "advantages": ["Tool/function schema and multi-turn examples", "Moderate row count"],
-      "limitations": ["Primarily generated/simulated; may contain outdated or fictional tool behavior", "No license statement on accessed card", "Legacy transcript format requires careful conversion"],
+      "advantages": [
+        "Tool/function schema and multi-turn examples",
+        "Moderate row count"
+      ],
+      "limitations": [
+        "Primarily generated/simulated; may contain outdated or fictional tool behavior",
+        "No license statement on accessed card",
+        "Legacy transcript format requires careful conversion"
+      ],
       "decision": "Hold; not downloaded"
     },
     {
@@ -160,7 +311,11 @@
       "official_source_url": "https://github.com/OpenBMB/ToolBench",
       "download_url_or_repo": "Official repository links to Google Drive/Tsinghua Cloud releases",
       "description": "Tool/API instruction trajectories with single- and multi-tool actions, API descriptions, simulated/real API outputs and solution paths.",
-      "category": ["tool_usage", "reasoning", "coding_agents"],
+      "category": [
+        "tool_usage",
+        "reasoning",
+        "coding_agents"
+      ],
       "approx_examples": "126,486 instances, 3,451 tools, 16,464 APIs (maintainer-reported current release)",
       "download_size": "Not stated in inspected official README",
       "languages": "Primarily English; code/API schemas include multiple programming languages",
@@ -168,8 +323,15 @@
       "license": "Repository states Apache-2.0 but also says dataset is solely for research and educational purposes; API content is sourced from RapidAPI and has separate terms",
       "commercial_use": "Ambiguous/restricted until the apparent non-commercial limitation and third-party API terms are resolved",
       "recommended_use": "Research-only tool-use SFT/evaluation after component terms review; avoid importing hidden reasoning traces as model targets",
-      "advantages": ["Multi-step tool choice, API arguments, tool results and trajectory structure", "Large tool catalog"],
-      "limitations": ["Automatically generated with ChatGPT", "Research-only notice conflicts with broad Apache wording", "RapidAPI terms, stale API data, and unsafe action examples require review"],
+      "advantages": [
+        "Multi-step tool choice, API arguments, tool results and trajectory structure",
+        "Large tool catalog"
+      ],
+      "limitations": [
+        "Automatically generated with ChatGPT",
+        "Research-only notice conflicts with broad Apache wording",
+        "RapidAPI terms, stale API data, and unsafe action examples require review"
+      ],
       "decision": "Do not download for BOXZ production training; research-only status and third-party terms require clarification"
     },
     {
@@ -177,16 +339,30 @@
       "official_source_url": "https://github.com/SWE-bench/SWE-bench",
       "download_url_or_repo": "Hugging Face datasets: princeton-nlp/SWE-bench; SWE-bench/SWE-bench_Verified",
       "description": "Real GitHub issues paired with historical repositories, gold patches, tests and evaluation scripts for patch-generation evaluation.",
-      "category": ["evaluation", "coding_agents", "debugging", "programming/python"],
+      "category": [
+        "evaluation",
+        "coding_agents",
+        "debugging",
+        "programming/python"
+      ],
       "approx_examples": "2,294 full tasks; 500 engineer-verified tasks; Lite 300",
       "download_size": "Task records plus separate repository/container images; no single small size asserted; full harness recommends substantial local storage",
-      "languages": ["Python"],
+      "languages": [
+        "Python"
+      ],
       "format": "JSON/Parquet records containing issue text, patch/test patch and environment/evaluation metadata; repositories are separate",
       "license": "Harness repository MIT; dataset-card license for issue/patch content is not clearly declared on the accessed pages; underlying repository and issue content have their own rights",
       "commercial_use": "Do not infer commercial training rights from MIT harness license; evaluation-only until data-level and repository licenses are audited",
       "recommended_use": "Held-out evaluation only; run patches/tests in isolated Docker sandbox",
-      "advantages": ["Real project issues, multi-file context and patch/test workflow", "500 Verified issues selected as solvable by engineers"],
-      "limitations": ["Public gold patches and tests cause contamination risk", "Python-only; benchmark quality and harness affect scores", "Docker/storage intensive; underlying content rights are not uniform"],
+      "advantages": [
+        "Real project issues, multi-file context and patch/test workflow",
+        "500 Verified issues selected as solvable by engineers"
+      ],
+      "limitations": [
+        "Public gold patches and tests cause contamination risk",
+        "Python-only; benchmark quality and harness affect scores",
+        "Docker/storage intensive; underlying content rights are not uniform"
+      ],
       "decision": "Evaluation candidate only; not downloaded in this pass"
     },
     {
@@ -194,16 +370,30 @@
       "official_source_url": "https://github.com/openai/human-eval",
       "download_url_or_repo": "https://github.com/openai/human-eval/blob/master/data/HumanEval.jsonl.gz",
       "description": "Hand-written Python function-completion tasks with prompt, reference solution, test code and entry-point metadata.",
-      "category": ["evaluation", "programming/python", "reasoning"],
+      "category": [
+        "evaluation",
+        "programming/python",
+        "reasoning"
+      ],
       "approx_examples": "164 problems",
       "download_size": "44,877-byte gzip file; about 214 KB decoded JSON records",
-      "languages": ["Python", "English"],
+      "languages": [
+        "Python",
+        "English"
+      ],
       "format": "gzip JSONL; 5 fields",
       "license": "MIT (upstream repository LICENSE; copied alongside data)",
       "commercial_use": "MIT permits commercial use subject to preserving notices; not legal advice",
       "recommended_use": "Evaluation only; never include in training, SFT, or prompt examples",
-      "advantages": ["Tiny, pinned, easy-to-inspect baseline", "Executable unit-test target and standard pass@k format"],
-      "limitations": ["Small, Python-only and widely published/contamination-prone", "Official repository is deprecated/unmaintained", "Untrusted code execution requires robust sandboxing"],
+      "advantages": [
+        "Tiny, pinned, easy-to-inspect baseline",
+        "Executable unit-test target and standard pass@k format"
+      ],
+      "limitations": [
+        "Small, Python-only and widely published/contamination-prone",
+        "Official repository is deprecated/unmaintained",
+        "Untrusted code execution requires robust sandboxing"
+      ],
       "decision": "Downloaded and verified; kept strictly under evaluation/humaneval/"
     },
     {
@@ -211,16 +401,30 @@
       "official_source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
       "download_url_or_repo": "Hugging Face dataset; original Google Research project is linked from card",
       "description": "Crowdsourced beginner Python problem statements with solutions and automated tests; full and sanitized variants.",
-      "category": ["evaluation", "programming/python", "reasoning"],
+      "category": [
+        "evaluation",
+        "programming/python",
+        "reasoning"
+      ],
       "approx_examples": "974 full tasks; 427 sanitized tasks",
       "download_size": "Small (<1K records); exact file size not verified in this pass",
-      "languages": ["Python", "English"],
+      "languages": [
+        "Python",
+        "English"
+      ],
       "format": "Parquet viewer; JSON task data with prompt/code/test fields",
       "license": "CC BY 4.0 per dataset card",
       "commercial_use": "Generally allowed with attribution under CC BY 4.0; verify exact release and upstream notices",
       "recommended_use": "Evaluation only, split-aware; never train on public test solutions",
-      "advantages": ["Clear problem/solution/test schema", "Sanitized variant improves task phrasing"],
-      "limitations": ["Beginner-focused and Python-only", "Published solutions create leakage risk", "Executing solutions/tests requires sandboxing"],
+      "advantages": [
+        "Clear problem/solution/test schema",
+        "Sanitized variant improves task phrasing"
+      ],
+      "limitations": [
+        "Beginner-focused and Python-only",
+        "Published solutions create leakage risk",
+        "Executing solutions/tests requires sandboxing"
+      ],
       "decision": "Useful evaluation candidate; not downloaded because a second benchmark is sufficient for this pass"
     },
     {
@@ -228,7 +432,12 @@
       "official_source_url": "https://github.com/THUDM/AgentBench",
       "download_url_or_repo": "Official GitHub repository with environment/task data and external environment dependencies",
       "description": "Agent evaluation across OS interaction, databases, knowledge graphs, games, web shopping/browsing and newer function-calling tasks.",
-      "category": ["evaluation", "coding_agents", "tool_usage", "reasoning"],
+      "category": [
+        "evaluation",
+        "coding_agents",
+        "tool_usage",
+        "reasoning"
+      ],
       "approx_examples": "Multiple environment-specific dev/test suites; no single comparable row count in the main README",
       "download_size": "Environment-specific and may include large external images/data; not estimated as one bundle",
       "languages": "English prompts; task environments include SQL, shell/OS and API/tool actions",
@@ -236,8 +445,15 @@
       "license": "Repository LICENSE is Apache-2.0; bundled task/environment dependencies and third-party data may retain separate licenses",
       "commercial_use": "Apache-2.0 applies to repository code; commercial rights for the full task/data bundle are not established without auditing each component",
       "recommended_use": "Evaluation only in isolated containers; not a generic SFT dump",
-      "advantages": ["Tests agent/environment interaction instead of just text answers", "Multiple tool domains and multi-turn behavior"],
-      "limitations": ["Resource-heavy Docker deployments", "External data and third-party environments have separate terms", "Some environments have known operational issues"],
+      "advantages": [
+        "Tests agent/environment interaction instead of just text answers",
+        "Multiple tool domains and multi-turn behavior"
+      ],
+      "limitations": [
+        "Resource-heavy Docker deployments",
+        "External data and third-party environments have separate terms",
+        "Some environments have known operational issues"
+      ],
       "decision": "Evaluation reference; no download"
     },
     {
@@ -245,7 +461,12 @@
       "official_source_url": "https://huggingface.co/datasets/teknium/OpenHermes-2.5",
       "download_url_or_repo": "Hugging Face dataset; dataset card describes a multi-source compilation",
       "description": "Large ShareGPT-style mixture of instruction, chat, code, reasoning and synthetic/model-distilled examples.",
-      "category": ["conversations", "instruction_following", "programming", "reasoning"],
+      "category": [
+        "conversations",
+        "instruction_following",
+        "programming",
+        "reasoning"
+      ],
       "approx_examples": "About 1 million records",
       "download_size": "Not established from official page inspected",
       "languages": "Predominantly English; page also exposes mixed language metadata",
@@ -253,11 +474,21 @@
       "license": "No single explicit dataset license on the accessed card; composed from sources with different terms; maintainer discussion says source licenses vary",
       "commercial_use": "Unclear; reject for commercial training until provenance and every source license are mapped",
       "recommended_use": "Do not train on as a bulk mix without a row-level source/license allowlist and quality filter",
-      "advantages": ["Broad topical and conversational coverage", "Source/category fields can help filtering"],
-      "limitations": ["Synthetic/distilled content", "Very large and heterogeneous", "No blanket license and potential source-specific restrictions/duplicates"],
+      "advantages": [
+        "Broad topical and conversational coverage",
+        "Source/category fields can help filtering"
+      ],
+      "limitations": [
+        "Synthetic/distilled content",
+        "Very large and heterogeneous",
+        "No blanket license and potential source-specific restrictions/duplicates"
+      ],
       "decision": "Rejected for now due unresolved licensing/provenance"
     }
   ],
-  "downloaded": ["OpenAI HumanEval"],
-  "not_downloaded": "All other datasets; see each decision and the research report for the reason."
+  "downloaded": [
+    "TheAlgorithms/Python filtered source corpus",
+    "OpenAI HumanEval (evaluation-only; not training)"
+  ],
+  "not_downloaded": "All other candidates; see individual decisions and the research report."
 }

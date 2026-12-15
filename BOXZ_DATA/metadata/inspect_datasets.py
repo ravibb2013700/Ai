@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUPPORTED = {".jsonl", ".json", ".csv", ".tsv"}
+SUPPORTED = {".jsonl", ".json", ".csv", ".tsv", ".txt"}
 RISK_PATTERNS = {
     "process_or_shell": re.compile(r"\b(subprocess|os\.system|Popen|shell=True)\b", re.I),
     "dynamic_execution": re.compile(r"\b(eval|exec|compile)\s*\(", re.I),
@@ -58,6 +58,9 @@ def rows_from_file(path: Path):
                 yield i, row, None
         else:
             yield 1, payload, None
+    elif suffix == ".txt":
+        with open_text(path) as f:
+            yield 1, {"text": f.read()}, None
     elif suffix in {".csv", ".tsv"}:
         with open_text(path) as f:
             reader = csv.DictReader(f, delimiter="\t" if suffix == ".tsv" else ",")
@@ -89,7 +92,7 @@ def split_name(rel: Path):
 
 
 def language_of(row, dataset_id=""):
-    if "humaneval" in dataset_id.lower():
+    if "humaneval" in dataset_id.lower() or "/python/" in f"/{dataset_id.lower()}/":
         return "python"
     if not isinstance(row, dict):
         return "unspecified"
@@ -134,7 +137,7 @@ def main():
     files = [target] if target.is_file() else sorted(p for p in target.rglob("*") if p.is_file())
     files = [p for p in files if p.suffix.lower() in SUPPORTED or p.name.endswith(".jsonl.gz") or p.suffix.lower() == ".parquet"]
     if target.is_dir():
-        files = [p for p in files if not ({part.lower() for part in p.relative_to(target).parts} & {"metadata", "reports"}) and p.name.lower() not in {"metadata.json"}]
+        files = [p for p in files if not ({part.lower() for part in p.relative_to(target).parts} & {"metadata", "reports"}) and p.name.lower() not in {"metadata.json"} and not p.name.lower().endswith(".manifest.json")]
 
     result = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -146,6 +149,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="boxz-dataset-audit-") as tmp:
         db = sqlite3.connect(str(Path(tmp) / "seen.sqlite"))
         db.execute("CREATE TABLE seen(dataset TEXT, digest TEXT, split TEXT, PRIMARY KEY(dataset,digest))")
+        db.execute("CREATE TABLE seen_global(digest TEXT PRIMARY KEY, split TEXT)")
         for path in files:
             try:
                 rel = path.resolve().relative_to(ROOT.resolve())
@@ -186,12 +190,15 @@ def main():
                             item["sample_errors"].append({"line_or_row": line_no, "error": "; ".join(issues)})
                     serialized = json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":"), default=str)
                     digest = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+                    global_cursor = db.execute("SELECT split FROM seen_global WHERE digest=?", (digest,))
+                    global_previous = global_cursor.fetchone()
+                    if global_previous and {global_previous[0], item["split"]} == {"training", "evaluation"}:
+                        result["totals"]["evaluation_train_exact_leaks"] += 1
+                    db.execute("INSERT OR IGNORE INTO seen_global VALUES(?,?)", (digest, item["split"]))
                     cursor = db.execute("SELECT split FROM seen WHERE dataset=? AND digest=?", (item["dataset"], digest))
                     previous = cursor.fetchone()
                     if previous:
                         item["exact_duplicate_records"] += 1
-                        if {previous[0], item["split"]} == {"training", "evaluation"}:
-                            result["totals"]["evaluation_train_exact_leaks"] += 1
                     else:
                         db.execute("INSERT INTO seen VALUES(?,?,?)", (item["dataset"], digest, item["split"]))
                     if isinstance(row, dict):

@@ -74,10 +74,14 @@ class NumpyCharRNN:
             v_hat = self.v[name] / (1.0 - beta2 ** self.iteration)
             self.p[name] -= learning_rate * m_hat / (np.sqrt(v_hat) + eps)
 
-    def generate(self, start_token, count, rng):
+    def generate(self, prompt_tokens, count, rng):
+        if not prompt_tokens:
+            raise ValueError("generation prompt must contain at least one character")
         h = np.zeros(self.hidden_size, dtype=np.float32)
-        token = int(start_token)
-        output = [token]
+        for token in prompt_tokens[:-1]:
+            h = np.tanh(self.p["Wxh"][:, int(token)] + self.p["Whh"] @ h + self.p["bh"])
+        token = int(prompt_tokens[-1])
+        output = list(map(int, prompt_tokens))
         for _ in range(count):
             h = np.tanh(self.p["Wxh"][:, token] + self.p["Whh"] @ h + self.p["bh"])
             logits = self.p["Why"] @ h + self.p["by"]
@@ -96,6 +100,10 @@ def main():
     parser.add_argument("--hidden-size", type=int, default=64)
     parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--data", type=Path, default=None, help="UTF-8 plain-text training corpus (defaults to bundled input.txt)")
+    parser.add_argument("--checkpoint", type=Path, default=None, help="checkpoint path (default: runs/numpy-char-rnn.npz)")
+    parser.add_argument("--prompt", default="R", help="seed text; all characters must occur in the training corpus")
+    parser.add_argument("--generate-chars", type=int, default=600, help="number of characters to sample after the prompt")
+    parser.add_argument("--sample-output", type=Path, default=None, help="optional path to save the generated sample")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent
@@ -135,13 +143,23 @@ def main():
             elapsed = time.time() - started
             print(f"step {step:4d}/{args.steps} | train loss {loss:.4f} | val loss {val_loss:.4f} | {elapsed:.1f}s", flush=True)
 
-    generated = model.generate(char_to_id.get("R", 0), 600, rng)
+    unknown = sorted(set(args.prompt) - set(alphabet))
+    if unknown:
+        raise ValueError(f"prompt has characters not in training data: {unknown!r}")
+    prompt_ids = [char_to_id[ch] for ch in args.prompt]
+    generated = model.generate(prompt_ids, args.generate_chars, rng)
     sample = "".join(id_to_char[generated])
     out_dir = root / "runs"
     out_dir.mkdir(exist_ok=True)
-    checkpoint = out_dir / "numpy-char-rnn.npz"
+    checkpoint = args.checkpoint if args.checkpoint is not None else out_dir / "numpy-char-rnn.npz"
+    checkpoint.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(checkpoint, **model.p, alphabet=id_to_char, step=args.steps)
-    print(f"\nSample from trained model:\n{sample}")
+    if args.sample_output is not None:
+        args.sample_output.parent.mkdir(parents=True, exist_ok=True)
+        args.sample_output.write_text(sample, encoding="utf-8")
+    print(f"\nSample from trained model:\n{sample[:800]}")
+    if len(sample) > 800:
+        print(f"[sample truncated on screen; full text has {len(sample):,} chars]")
     print(f"Checkpoint saved: {checkpoint}", flush=True)
 
 
