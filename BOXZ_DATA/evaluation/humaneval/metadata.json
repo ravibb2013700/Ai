@@ -1,0 +1,21 @@
+{
+  "name": "OpenAI HumanEval",
+  "upstream_repository": "https://github.com/openai/human-eval",
+  "upstream_data_file": "https://github.com/openai/human-eval/blob/master/data/HumanEval.jsonl.gz",
+  "retrieved_from": "https://codeload.github.com/openai/human-eval/zip/refs/heads/master",
+  "source_revision_from_archive": "b9453e8f1865df0a0057a1383767caa400acfbcf",
+  "collected_file": "HumanEval.jsonl.gz",
+  "category": "evaluation / code generation",
+  "recommended_use": "evaluation only; keep out of training and validation",
+  "examples": 164,
+  "languages": ["Python", "English"],
+  "format": "gzip-compressed JSON Lines; fields: task_id, prompt, canonical_solution, test, entry_point",
+  "compressed_bytes": 44877,
+  "uncompressed_record_bytes_approx": 214315,
+  "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+  "license": "MIT (upstream repository LICENSE; preserve notice)",
+  "commercial_use": "MIT generally permits commercial use subject to notice/conditions; this is not legal advice",
+  "quality_notes": "Hand-written Python function-completion benchmark with unit-test strings. Static, small, and widely published; possible contamination. Upstream repository is deprecated/unmaintained.",
+  "safety_notes": "Data has not been executed. The upstream harness explicitly warns that generated code must be run only in a robust sandbox.",
+  "retrieved_at_utc": "2026-12-15"
+}

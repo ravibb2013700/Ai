@@ -1,0 +1,72 @@
+{
+  "generated_at_utc": "2026-12-15T13:13:10.645679+00:00",
+  "root": "/home/user/Ai/BOXZ_DATA",
+  "note": "Inspection only: no dataset code was executed. Risk matches are heuristic flags, not malware verdicts.",
+  "files": [
+    {
+      "path": "evaluation/humaneval/HumanEval.jsonl.gz",
+      "bytes": 44877,
+      "format": "jsonl.gz",
+      "dataset": "evaluation/humaneval",
+      "split": "evaluation",
+      "records": 164,
+      "malformed_records": 0,
+      "empty_records": 0,
+      "exact_duplicate_records": 0,
+      "missing_or_invalid_fields": 0,
+      "language_counts": {
+        "python": 164
+      },
+      "field_counts": {
+        "task_id": 164,
+        "prompt": 164,
+        "entry_point": 164,
+        "canonical_solution": 164,
+        "test": 164
+      },
+      "risk_indicator_counts": {
+        "process_or_shell": 0,
+        "dynamic_execution": 1,
+        "network_or_download": 0,
+        "encoded_payload_hint": 0
+      },
+      "sample_errors": [],
+      "status": "ok"
+    },
+    {
+      "path": "programming/python/training/thealgorithms-python/python-code-corpus.txt",
+      "bytes": 4596411,
+      "format": "txt",
+      "dataset": "programming/python/training/thealgorithms-python",
+      "split": "training",
+      "records": 1,
+      "malformed_records": 0,
+      "empty_records": 0,
+      "exact_duplicate_records": 0,
+      "missing_or_invalid_fields": 0,
+      "language_counts": {
+        "python": 1
+      },
+      "field_counts": {
+        "text": 1
+      },
+      "risk_indicator_counts": {
+        "process_or_shell": 9,
+        "dynamic_execution": 4,
+        "network_or_download": 16,
+        "encoded_payload_hint": 25
+      },
+      "sample_errors": [],
+      "status": "ok"
+    }
+  ],
+  "totals": {
+    "files": 2,
+    "bytes": 4641288,
+    "records": 165,
+    "malformed_records": 0,
+    "empty_records": 0,
+    "duplicate_records": 0,
+    "evaluation_train_exact_leaks": 0
+  }
+}
